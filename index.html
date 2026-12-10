@@ -1,0 +1,1710 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pet Friend — Produtos &amp; Banho e Tosa (Modelo Prisma Digital)</title>
+  <meta name="description" content="Pet Friend — Empório pet e Banho & Tosa em Lorena/SP. Monte sua sacola e peça pelo WhatsApp, ou agende o banho do seu pet com preço por porte." />
+  <meta property="og:title" content="Pet Friend — Produtos & Banho e Tosa" />
+  <meta property="og:description" content="Tudo o que seu pet precisa, com cuidado calmo e entrega rápida. Monte sua sacola ou agende o Banho & Tosa direto no WhatsApp." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Crect width='28' height='28' rx='7' fill='%23C85A32'/%3E%3Ccircle cx='9.2' cy='10.5' r='2.1' fill='%23FAF6F0'/%3E%3Ccircle cx='14' cy='8.6' r='2.2' fill='%23FAF6F0'/%3E%3Ccircle cx='18.8' cy='10.5' r='2.1' fill='%23FAF6F0'/%3E%3Cpath d='M14 13.4c-3.2 0-5.6 2.1-5.6 4.6 0 1.8 1.5 2.9 3.3 2.9 1 0 1.7-.4 2.3-.4.6 0 1.3.4 2.3.4 1.8 0 3.3-1.1 3.3-2.9 0-2.5-2.4-4.6-5.6-4.6z' fill='%23FAF6F0'/%3E%3C/svg%3E" />
+
+  <!-- Tipografia editorial elegante: Fraunces + Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Paleta quente e terrosa estritamente sem verde nem azul -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            serif: ['Fraunces', 'Georgia', 'serif'],
+          },
+          colors: {
+            creme: '#FAF6F0',
+            areia: '#F2EAE0',
+            areiaEscura: '#E5D8C8',
+            cacau: {
+              900: '#2B1D14',
+              800: '#3D2A1E',
+              700: '#543C2D',
+              600: '#735745',
+              500: '#947663',
+            },
+            terracota: {
+              500: '#C85A32',
+              600: '#AD4A26',
+              700: '#8F3B1D',
+            },
+            ambar: {
+              400: '#E5AE3C',
+              500: '#D99B26',
+              600: '#B87E16',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF6F0;
+      color: #2B1D14;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-editorial {
+      font-family: 'Fraunces', Georgia, serif;
+    }
+
+    /* Elevação sutil dos cards */
+    .card-produto {
+      transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+    }
+    .card-produto:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 32px -12px rgba(43, 29, 20, 0.14);
+      border-color: #C85A32;
+    }
+
+    /* Barra de rolagem discreta em tons quentes */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F2EAE0;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C85A32;
+      border-radius: 9999px;
+    }
+
+    /* Animação para toast e gaveta */
+    @keyframes surgirSuave {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animar-suave {
+      animation: surgirSuave 0.22s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-creme text-cacau-900 antialiased selection:bg-terracota-500 selection:text-creme">
+
+  <!-- Barra Superior de Aviso (Mostruário Prisma Digital) -->
+  <div class="bg-cacau-900 text-creme text-xs py-2 px-4 text-center">
+    <span class="opacity-90">Modelo demonstrativo de Empório Pet + Banho &amp; Tosa desenvolvido pela</span>
+    <a href="https://www.prismadigital.net.br" target="_blank" rel="noopener noreferrer" class="font-semibold underline hover:text-ambar-400 ml-1">
+      Prisma Digital
+    </a>
+    <span class="hidden sm:inline opacity-75"> • Ideal para pet shops, empórios pet e banho &amp; tosa</span>
+  </div>
+
+  <!-- NAVBAR FIXA -->
+  <header class="sticky top-0 z-40 w-full bg-creme/95 backdrop-blur-md border-b border-areiaEscura">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+      <!-- Logo SVG Geométrico Exclusivo Pet Friend -->
+      <a href="#" class="flex items-center gap-3 group focus:outline-none">
+        <span class="w-10 h-10 rounded-2xl bg-terracota-500 flex items-center justify-center text-creme shadow-sm group-hover:bg-terracota-600 transition-colors">
+          <svg class="w-6 h-6" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <rect x="3" y="3" width="22" height="22" rx="7" stroke="currentColor" stroke-width="1.8" opacity="0.35" />
+            <circle cx="9.2" cy="10.5" r="2.1" fill="currentColor" />
+            <circle cx="14" cy="8.6" r="2.2" fill="currentColor" />
+            <circle cx="18.8" cy="10.5" r="2.1" fill="currentColor" />
+            <path d="M14 13.4c-3.2 0-5.6 2.1-5.6 4.6 0 1.8 1.5 2.9 3.3 2.9 1 0 1.7-.4 2.3-.4.6 0 1.3.4 2.3.4 1.8 0 3.3-1.1 3.3-2.9 0-2.5-2.4-4.6-5.6-4.6z" fill="currentColor" />
+          </svg>
+        </span>
+        <div>
+          <span class="font-editorial text-xl sm:text-2xl font-semibold tracking-tight text-cacau-900 block leading-none">
+            Pet Friend
+          </span>
+          <span class="text-[11px] uppercase tracking-widest text-cacau-600 font-medium">
+            Empório &amp; Banho
+          </span>
+        </div>
+      </a>
+
+      <!-- Navegação Desktop -->
+      <nav aria-label="Navegação principal" class="hidden md:flex items-center gap-8 text-sm font-medium text-cacau-700">
+        <a href="#catalogo" class="hover:text-terracota-500 transition-colors">Catálogo</a>
+        <a href="#banho-e-tosa" class="hover:text-terracota-500 transition-colors">Banho &amp; Tosa</a>
+        <a href="#como-funciona" class="hover:text-terracota-500 transition-colors">Como Funciona</a>
+      </nav>
+
+      <!-- Ações Direita: Agendar + Botão Carrinho com Contador -->
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <a
+          href="#banho-e-tosa"
+          class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-areia border border-areiaEscura text-cacau-900 text-xs sm:text-sm font-semibold hover:bg-areiaEscura transition-colors"
+        >
+          <svg class="w-4 h-4 text-terracota-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="4" width="18" height="18" rx="3" />
+            <path d="M16 2v4M8 2v4M3 10h18" />
+          </svg>
+          Agendar
+        </a>
+
+        <button
+          type="button"
+          onclick="abrirCarrinho()"
+          aria-label="Abrir carrinho de compras"
+          class="relative inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-cacau-900 text-creme text-xs sm:text-sm font-semibold hover:bg-terracota-500 transition-colors cursor-pointer"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 7h12l1 13H5L6 7z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 7V5a3 3 0 0 1 6 0v2" />
+          </svg>
+          <span class="hidden sm:inline">Sacola</span>
+          <span
+            id="contador-carrinho"
+            class="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 rounded-full bg-ambar-500 text-cacau-900 text-xs font-bold"
+          >
+            0
+          </span>
+        </button>
+
+        <!-- Botão Menu Mobile -->
+        <button
+          type="button"
+          id="btn-menu-mobile"
+          aria-label="Abrir menu"
+          aria-expanded="false"
+          onclick="alternarMenuMobile()"
+          class="md:hidden p-2.5 rounded-xl text-cacau-800 hover:bg-areia transition-colors cursor-pointer"
+        >
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Menu Mobile -->
+    <div id="menu-mobile" class="hidden md:hidden bg-creme border-b border-areiaEscura px-4 py-4 space-y-2">
+      <a href="#catalogo" onclick="fecharMenuMobile()" class="block px-3.5 py-2.5 rounded-xl text-sm font-semibold text-cacau-900 hover:bg-areia">
+        Catálogo de Produtos
+      </a>
+      <a href="#banho-e-tosa" onclick="fecharMenuMobile()" class="block px-3.5 py-2.5 rounded-xl text-sm font-semibold text-cacau-900 hover:bg-areia">
+        Agendar Banho &amp; Tosa
+      </a>
+      <a href="#como-funciona" onclick="fecharMenuMobile()" class="block px-3.5 py-2.5 rounded-xl text-sm font-semibold text-cacau-900 hover:bg-areia">
+        Como Funciona &amp; Entrega
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION EDITORIAL -->
+    <section class="pt-10 pb-14 sm:pt-16 sm:pb-20 border-b border-areiaEscura">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <!-- Texto Editorial -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-areia border border-areiaEscura text-xs font-semibold text-cacau-800">
+              <span class="w-2 h-2 rounded-full bg-terracota-500"></span>
+              Entrega local grátis acima de R$ 80 · Banho &amp; Tosa sem fila
+            </div>
+
+            <h1 class="text-4xl sm:text-5xl lg:text-[3.35rem] font-semibold tracking-tight text-cacau-900 leading-[1.12]">
+              Tudo o que seu pet precisa, com cuidado calmo e entrega rápida.
+            </h1>
+
+            <p class="text-base sm:text-lg text-cacau-600 leading-relaxed max-w-2xl">
+              Da nutrição diária aos cuidados de farmácia, higiene e acessórios escolhidos a dedo — além de agendamento transparente de <strong class="font-semibold text-cacau-900">Banho &amp; Tosa</strong> no ritmo do seu companheiro.
+            </p>
+
+            <!-- Dois CTAs claros -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-1">
+              <a
+                href="#catalogo"
+                class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-terracota-500 text-creme font-semibold text-sm sm:text-base hover:bg-terracota-600 transition-colors shadow-sm"
+              >
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M6 7h12l1 13H5L6 7zM9 7V5a3 3 0 0 1 6 0v2" />
+                </svg>
+                Ver Produtos
+              </a>
+              <a
+                href="#banho-e-tosa"
+                class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-areia text-cacau-900 border border-areiaEscura font-semibold text-sm sm:text-base hover:bg-areiaEscura transition-colors"
+              >
+                <svg class="w-4 h-4 text-terracota-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <circle cx="6" cy="6" r="3" />
+                  <circle cx="6" cy="18" r="3" />
+                  <path stroke-linecap="round" d="M20 4L8.12 15.88M14.47 14.48L20 20M8.12 8.12L12 12" />
+                </svg>
+                Agendar Banho &amp; Tosa
+              </a>
+            </div>
+
+            <!-- Resumo de Pilares -->
+            <div class="pt-4 grid grid-cols-3 gap-4 border-t border-areiaEscura max-w-xl">
+              <div>
+                <p class="font-editorial text-lg sm:text-xl font-semibold text-cacau-900">4 Setores</p>
+                <p class="text-xs sm:text-sm text-cacau-600">Curadoria completa</p>
+              </div>
+              <div>
+                <p class="font-editorial text-lg sm:text-xl font-semibold text-cacau-900">Pedido Direto</p>
+                <p class="text-xs sm:text-sm text-cacau-600">Fechamento no WhatsApp</p>
+              </div>
+              <div>
+                <p class="font-editorial text-lg sm:text-xl font-semibold text-cacau-900">Hora Marcada</p>
+                <p class="text-xs sm:text-sm text-cacau-600">Zero espera em gaiolas</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Ilustração SVG Editorial em Creme, Areia, Terracota, Âmbar e Cacau -->
+          <div class="lg:col-span-5">
+            <div class="rounded-3xl bg-areia border border-areiaEscura p-5 sm:p-7">
+              <svg
+                viewBox="0 0 420 390"
+                class="w-full h-auto rounded-2xl"
+                role="img"
+                aria-label="Ilustração editorial em tons terrosos mostrando cão e gato acolhidos no Pet Friend"
+              >
+                <rect x="0" y="0" width="420" height="390" rx="22" fill="#FAF6F0" />
+                <!-- Sol em âmbar dourado -->
+                <circle cx="318" cy="96" r="54" fill="#D99B26" opacity="0.24" />
+                <circle cx="318" cy="96" r="34" fill="#D99B26" opacity="0.58" />
+
+                <!-- Montanhas / colinas suaves em areia e terracota -->
+                <path d="M0 270 Q120 215 240 265 T420 245 L420 390 L0 390 Z" fill="#F2EAE0" />
+                <path d="M0 305 Q150 258 290 302 T420 282 L420 390 L0 390 Z" fill="#C85A32" opacity="0.18" />
+
+                <!-- Silhueta estilizada de cão sentado em terracota -->
+                <ellipse cx="165" cy="296" rx="44" ry="36" fill="#C85A32" />
+                <circle cx="165" cy="236" r="30" fill="#C85A32" />
+                <!-- Orelhas caídas em cacau -->
+                <ellipse cx="137" cy="240" rx="10" ry="22" transform="rotate(14 137 240)" fill="#2B1D14" />
+                <ellipse cx="193" cy="240" rx="10" ry="22" transform="rotate(-14 193 240)" fill="#2B1D14" />
+                <!-- Focinho em creme -->
+                <ellipse cx="165" cy="244" rx="13" ry="10" fill="#FAF6F0" />
+                <circle cx="165" cy="240" r="4" fill="#2B1D14" />
+                <circle cx="154" cy="229" r="3" fill="#2B1D14" />
+                <circle cx="176" cy="229" r="3" fill="#2B1D14" />
+
+                <!-- Silhueta estilizada de gato ao lado em cacau escuro -->
+                <ellipse cx="268" cy="304" rx="30" ry="28" fill="#2B1D14" />
+                <circle cx="268" cy="256" r="22" fill="#2B1D14" />
+                <polygon points="249,243 253,221 264,238" fill="#2B1D14" />
+                <polygon points="287,243 283,221 272,238" fill="#2B1D14" />
+                <circle cx="260" cy="253" r="2.6" fill="#D99B26" />
+                <circle cx="276" cy="253" r="2.6" fill="#D99B26" />
+                <path d="M296 312 Q324 294 316 268" fill="none" stroke="#2B1D14" stroke-width="6" stroke-linecap="round" />
+
+                <!-- Selo gráfico superior esquerdo -->
+                <rect x="28" y="34" width="188" height="66" rx="16" fill="#F2EAE0" stroke="#E5D8C8" stroke-width="2" />
+                <circle cx="56" cy="67" r="11" fill="#C85A32" />
+                <line x1="78" y1="59" x2="190" y2="59" stroke="#2B1D14" stroke-width="4" stroke-linecap="round" />
+                <line x1="78" y1="75" x2="152" y2="75" stroke="#735745" stroke-width="3.5" stroke-linecap="round" />
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1) CATÁLOGO DE PRODUTOS COM FILTRO POR ABAS, BUSCA E CARRINHO WHATSAPP -->
+    <section id="catalogo" class="py-16 sm:py-24 border-b border-areiaEscura">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Cabeçalho do Catálogo -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div class="max-w-2xl space-y-2.5">
+            <span class="text-xs font-bold uppercase tracking-widest text-terracota-500">
+              Empório Pet Friend
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight text-cacau-900">
+              Principais Produtos por Categoria
+            </h2>
+            <p class="text-sm sm:text-base text-cacau-600 leading-relaxed">
+              Escolha os itens essenciais para a rotina do seu pet, ajuste as quantidades e finalize seu pedido direto pelo WhatsApp com retirada na loja ou entrega local.
+            </p>
+          </div>
+
+          <!-- Barra de Busca Rápida -->
+          <div class="w-full lg:w-80">
+            <label for="busca-produtos" class="sr-only">Buscar produto</label>
+            <div class="relative">
+              <span class="absolute inset-y-0 left-3.5 flex items-center text-cacau-500 pointer-events-none">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="11" cy="11" r="7" />
+                  <path stroke-linecap="round" d="M20 20l-3.5-3.5" />
+                </svg>
+              </span>
+              <input
+                id="busca-produtos"
+                type="search"
+                oninput="filtrarCatalogo()"
+                placeholder="Buscar ração, antipulgas, cama..."
+                class="w-full pl-10 pr-4 py-3 rounded-full bg-areia border border-areiaEscura text-sm text-cacau-900 placeholder-cacau-500 focus:outline-none focus:border-terracota-500"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- Abas de Filtro das 4 Categorias -->
+        <div role="tablist" aria-label="Categorias de produtos" class="flex items-center gap-2 sm:gap-3 overflow-x-auto pb-3 mb-8">
+          <button
+            type="button"
+            data-categoria="Todos"
+            onclick="selecionarCategoria('Todos')"
+            class="aba-categoria shrink-0 px-5 py-2.5 rounded-full text-sm font-semibold bg-cacau-900 text-creme transition-colors cursor-pointer"
+          >
+            Todos (16)
+          </button>
+          <button
+            type="button"
+            data-categoria="Alimentação"
+            onclick="selecionarCategoria('Alimentação')"
+            class="aba-categoria shrink-0 px-5 py-2.5 rounded-full text-sm font-semibold bg-areia text-cacau-800 border border-areiaEscura hover:bg-areiaEscura transition-colors cursor-pointer"
+          >
+            Alimentação (4)
+          </button>
+          <button
+            type="button"
+            data-categoria="Higiene"
+            onclick="selecionarCategoria('Higiene')"
+            class="aba-categoria shrink-0 px-5 py-2.5 rounded-full text-sm font-semibold bg-areia text-cacau-800 border border-areiaEscura hover:bg-areiaEscura transition-colors cursor-pointer"
+          >
+            Higiene (4)
+          </button>
+          <button
+            type="button"
+            data-categoria="Saúde / Farmácia"
+            onclick="selecionarCategoria('Saúde / Farmácia')"
+            class="aba-categoria shrink-0 px-5 py-2.5 rounded-full text-sm font-semibold bg-areia text-cacau-800 border border-areiaEscura hover:bg-areiaEscura transition-colors cursor-pointer"
+          >
+            Saúde / Farmácia (4)
+          </button>
+          <button
+            type="button"
+            data-categoria="Acessórios"
+            onclick="selecionarCategoria('Acessórios')"
+            class="aba-categoria shrink-0 px-5 py-2.5 rounded-full text-sm font-semibold bg-areia text-cacau-800 border border-areiaEscura hover:bg-areiaEscura transition-colors cursor-pointer"
+          >
+            Acessórios (4)
+          </button>
+        </div>
+
+        <!-- Grid de Produtos Renderizado via JavaScript -->
+        <div id="grid-produtos" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6"></div>
+
+        <!-- Fallback sem JavaScript: a seção não fica vazia -->
+        <noscript>
+          <div class="rounded-3xl bg-areia border border-areiaEscura p-8 text-center space-y-3">
+            <p class="font-editorial text-xl font-semibold text-cacau-900">Ative o JavaScript para ver o catálogo</p>
+            <p class="text-sm text-cacau-600">Os 16 produtos do empório (alimentação, higiene, saúde e acessórios) aparecem aqui com o JavaScript ativado. Se preferir, peça direto no WhatsApp:</p>
+            <a href="https://wa.me/5512999990000" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-5 py-2.5 rounded-full bg-terracota-500 text-creme text-sm font-semibold hover:bg-terracota-600 transition-colors">Chamar no WhatsApp</a>
+          </div>
+        </noscript>
+
+        <!-- Estado Vazio de Busca -->
+        <div id="estado-vazio-produtos" class="hidden rounded-3xl bg-areia border border-areiaEscura p-10 text-center space-y-3">
+          <p class="font-editorial text-xl font-semibold text-cacau-900">Nenhum produto encontrado</p>
+          <p class="text-sm text-cacau-600">Tente buscar por outro termo ou selecione todas as categorias.</p>
+          <button
+            type="button"
+            onclick="limparFiltros()"
+            class="inline-flex items-center px-5 py-2.5 rounded-full bg-terracota-500 text-creme text-sm font-semibold hover:bg-terracota-600 transition-colors cursor-pointer"
+          >
+            Mostrar todos os produtos
+          </button>
+        </div>
+
+        <!-- Faixa Resumo da Sacola abaixo do catálogo -->
+        <div class="mt-10 rounded-3xl bg-areia border border-areiaEscura p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div class="flex items-center gap-3.5">
+            <span class="w-11 h-11 rounded-2xl bg-ambar-500/25 text-cacau-900 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5 text-terracota-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 7h11v10H3zM14 10h4l3 3v4h-7z" />
+                <circle cx="7.5" cy="17.5" r="2" />
+                <circle cx="17.5" cy="17.5" r="2" />
+              </svg>
+            </span>
+            <div>
+              <p class="text-sm font-bold text-cacau-900">Entrega local grátis para pedidos acima de R$ 80,00</p>
+              <p id="barra-frete-texto" class="text-xs sm:text-sm text-cacau-600">
+                Adicione itens à sacola para calcular o frete ou escolher retirada na loja.
+              </p>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onclick="abrirCarrinho()"
+            class="w-full sm:w-auto px-6 py-3 rounded-full bg-cacau-900 text-creme text-sm font-semibold hover:bg-terracota-500 transition-colors cursor-pointer"
+          >
+            Revisar Sacola (<span id="contador-barra-catalogo">0</span>)
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2) SISTEMA INTERATIVO DE AGENDAMENTO DE BANHO & TOSA -->
+    <section id="banho-e-tosa" class="py-16 sm:py-24 bg-areia/65 border-b border-areiaEscura">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-10 space-y-2.5">
+          <span class="text-xs font-bold uppercase tracking-widest text-terracota-500">
+            Estação Sensorial · Hora Marcada
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight text-cacau-900">
+            Agendamento de Banho &amp; Tosa
+          </h2>
+          <p class="text-sm sm:text-base text-cacau-600 leading-relaxed">
+            Simule o valor exato pelo porte do seu pet, escolha o cuidado ideal e envie sua solicitação pronta direto para o nosso WhatsApp.
+          </p>
+        </div>
+
+        <!-- Layout em 2 Colunas: Configuração + Resumo WhatsApp -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Coluna 1: Configuração do Serviço -->
+          <div class="lg:col-span-7 rounded-3xl bg-creme border border-areiaEscura p-6 sm:p-8 space-y-7">
+            <!-- Passo 1: Porte do Pet -->
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-cacau-700 mb-3">
+                1. Selecione o porte do pet
+              </label>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <button
+                  type="button"
+                  data-porte="pequeno"
+                  onclick="selecionarPorte('pequeno')"
+                  class="btn-porte text-left p-4 rounded-2xl border-2 border-terracota-500 bg-areia transition-all cursor-pointer"
+                >
+                  <span class="block text-sm font-bold text-cacau-900">Pequeno</span>
+                  <span class="block text-xs text-cacau-600 mt-0.5">Até 10 kg</span>
+                </button>
+
+                <button
+                  type="button"
+                  data-porte="medio"
+                  onclick="selecionarPorte('medio')"
+                  class="btn-porte text-left p-4 rounded-2xl border border-areiaEscura bg-creme hover:bg-areia transition-all cursor-pointer"
+                >
+                  <span class="block text-sm font-bold text-cacau-900">Médio</span>
+                  <span class="block text-xs text-cacau-600 mt-0.5">10 kg a 25 kg</span>
+                </button>
+
+                <button
+                  type="button"
+                  data-porte="grande"
+                  onclick="selecionarPorte('grande')"
+                  class="btn-porte text-left p-4 rounded-2xl border border-areiaEscura bg-creme hover:bg-areia transition-all cursor-pointer"
+                >
+                  <span class="block text-sm font-bold text-cacau-900">Grande</span>
+                  <span class="block text-xs text-cacau-600 mt-0.5">Acima de 25 kg</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Passo 2: Tipo de Serviço -->
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-cacau-700 mb-3">
+                2. Escolha o serviço desejado
+              </label>
+              <div id="lista-servicos-banho" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+
+              <!-- Fallback sem JavaScript: o simulador não fica vazio -->
+              <noscript>
+                <div class="rounded-2xl bg-areia border border-areiaEscura p-6 text-center space-y-2">
+                  <p class="font-editorial text-lg font-semibold text-cacau-900">Agendamento pelo WhatsApp</p>
+                  <p class="text-sm text-cacau-600">O simulador de Banho &amp; Tosa precisa de JavaScript. Chame a gente no WhatsApp para agendar:</p>
+                  <a href="https://wa.me/5512999990000" target="_blank" rel="noopener noreferrer" class="inline-flex items-center px-5 py-2.5 rounded-full bg-terracota-500 text-creme text-sm font-semibold hover:bg-terracota-600 transition-colors">Agendar no WhatsApp</a>
+                </div>
+              </noscript>
+            </div>
+
+            <!-- Passo 3: Data e Turno/Horário -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="agendamento-data" class="block text-xs font-bold uppercase tracking-wider text-cacau-700 mb-2">
+                  3. Data preferida
+                </label>
+                <input
+                  id="agendamento-data"
+                  type="date"
+                  onchange="atualizarResumoBanho()"
+                  class="w-full px-4 py-3 rounded-xl bg-areia border border-areiaEscura text-sm text-cacau-900 focus:outline-none focus:border-terracota-500"
+                />
+              </div>
+
+              <div>
+                <label for="agendamento-horario" class="block text-xs font-bold uppercase tracking-wider text-cacau-700 mb-2">
+                  4. Turno / Horário
+                </label>
+                <select
+                  id="agendamento-horario"
+                  onchange="atualizarResumoBanho()"
+                  class="w-full px-4 py-3 rounded-xl bg-areia border border-areiaEscura text-sm text-cacau-900 focus:outline-none focus:border-terracota-500"
+                >
+                  <option value="Manhã · 08h30">Manhã · 08h30</option>
+                  <option value="Manhã · 10h00">Manhã · 10h00</option>
+                  <option value="Tarde · 13h30">Tarde · 13h30</option>
+                  <option value="Tarde · 15h00">Tarde · 15h00</option>
+                  <option value="Tarde · 16h30">Tarde · 16h30</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Passo 4: Dados do Pet e Observações -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="agendamento-nome-pet" class="block text-xs font-bold uppercase tracking-wider text-cacau-700 mb-2">
+                  Nome do pet
+                </label>
+                <input
+                  id="agendamento-nome-pet"
+                  type="text"
+                  oninput="atualizarResumoBanho()"
+                  placeholder="Ex.: Bento"
+                  class="w-full px-4 py-3 rounded-xl bg-areia border border-areiaEscura text-sm text-cacau-900 placeholder-cacau-500 focus:outline-none focus:border-terracota-500"
+                />
+              </div>
+
+              <div>
+                <label for="agendamento-especie" class="block text-xs font-bold uppercase tracking-wider text-cacau-700 mb-2">
+                  Espécie / Raça
+                </label>
+                <input
+                  id="agendamento-especie"
+                  type="text"
+                  oninput="atualizarResumoBanho()"
+                  placeholder="Ex.: Cão SRD / Shih-tzu / Gato"
+                  class="w-full px-4 py-3 rounded-xl bg-areia border border-areiaEscura text-sm text-cacau-900 placeholder-cacau-500 focus:outline-none focus:border-terracota-500"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label for="agendamento-obs" class="block text-xs font-bold uppercase tracking-wider text-cacau-700 mb-2">
+                Observações (alergias, temperamento, nós na pelagem)
+              </label>
+              <textarea
+                id="agendamento-obs"
+                rows="2"
+                oninput="atualizarResumoBanho()"
+                placeholder="Ex.: Pele sensível, prefere secador em temperatura morna."
+                class="w-full px-4 py-3 rounded-xl bg-areia border border-areiaEscura text-sm text-cacau-900 placeholder-cacau-500 focus:outline-none focus:border-terracota-500"
+              ></textarea>
+            </div>
+          </div>
+
+          <!-- Coluna 2: Resumo do Agendamento com Disparo WhatsApp -->
+          <div class="lg:col-span-5 lg:sticky lg:top-24 rounded-3xl bg-cacau-900 text-creme p-6 sm:p-8 space-y-6 shadow-md">
+            <div class="flex items-center justify-between border-b border-cacau-700 pb-4">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-widest text-ambar-400">
+                  Resumo da Reserva
+                </span>
+                <h3 class="text-2xl font-semibold text-creme mt-1">Banho &amp; Tosa</h3>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-cacau-800 text-ambar-400 text-xs font-semibold">
+                Sem gaiolas
+              </span>
+            </div>
+
+            <dl class="space-y-3 text-sm">
+              <div class="flex justify-between gap-4">
+                <dt class="text-creme/70">Serviço</dt>
+                <dd id="resumo-servico" class="font-semibold text-right text-creme">Banho Completo</dd>
+              </div>
+              <div class="flex justify-between gap-4">
+                <dt class="text-creme/70">Porte</dt>
+                <dd id="resumo-porte" class="font-semibold text-right text-creme">Pequeno (até 10kg)</dd>
+              </div>
+              <div class="flex justify-between gap-4">
+                <dt class="text-creme/70">Data e Horário</dt>
+                <dd id="resumo-data-hora" class="font-semibold text-right text-creme">—</dd>
+              </div>
+              <div class="flex justify-between gap-4">
+                <dt class="text-creme/70">Pet</dt>
+                <dd id="resumo-pet" class="font-semibold text-right text-creme">Não informado</dd>
+              </div>
+            </dl>
+
+            <div class="rounded-2xl bg-cacau-800 p-4 flex items-baseline justify-between">
+              <div>
+                <span class="block text-xs uppercase tracking-wider text-creme/70">Valor estimado</span>
+                <span id="resumo-duracao" class="text-xs text-ambar-400">Duração média: 1h15</span>
+              </div>
+              <span id="resumo-valor" class="font-editorial text-3xl font-bold text-ambar-400">
+                R$ 65,00
+              </span>
+            </div>
+
+            <!-- Prévia da mensagem formatada -->
+            <div class="rounded-2xl bg-cacau-800/70 border border-cacau-700 p-4">
+              <p class="text-[11px] font-bold uppercase tracking-wider text-creme/60 mb-1.5">
+                Prévia da mensagem para o WhatsApp
+              </p>
+              <p id="previa-msg-banho" class="text-xs text-creme/90 leading-relaxed whitespace-pre-line"></p>
+            </div>
+
+            <div id="aviso-banho" class="hidden rounded-xl bg-terracota-500/25 border border-terracota-500 px-4 py-2.5 text-xs text-creme"></div>
+
+            <button
+              type="button"
+              onclick="enviarAgendamentoWhatsApp()"
+              class="w-full py-3.5 px-6 rounded-full bg-terracota-500 text-creme font-semibold text-sm sm:text-base hover:bg-terracota-600 transition-colors flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+              </svg>
+              Solicitar Agendamento no WhatsApp
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3) COMO FUNCIONA / DIFERENCIAIS / ENTREGA E CONTATO -->
+    <section id="como-funciona" class="py-16 sm:py-24">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-12 space-y-2.5">
+          <span class="text-xs font-bold uppercase tracking-widest text-terracota-500">
+            Simplicidade &amp; Acolhimento
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight text-cacau-900">
+            Como funciona o Pet Friend
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="rounded-3xl bg-areia border border-areiaEscura p-6 sm:p-7 space-y-3">
+            <span class="w-10 h-10 rounded-2xl bg-terracota-500 text-creme flex items-center justify-center font-editorial font-bold text-lg">
+              01
+            </span>
+            <h3 class="text-xl font-semibold text-cacau-900">Monte sua sacola ou agenda</h3>
+            <p class="text-sm text-cacau-600 leading-relaxed">
+              Navegue pelas 4 categorias essenciais do empório ou simule o banho e tosa ideal pelo porte e pelagem do seu pet.
+            </p>
+          </div>
+
+          <div class="rounded-3xl bg-areia border border-areiaEscura p-6 sm:p-7 space-y-3">
+            <span class="w-10 h-10 rounded-2xl bg-ambar-500 text-cacau-900 flex items-center justify-center font-editorial font-bold text-lg">
+              02
+            </span>
+            <h3 class="text-xl font-semibold text-cacau-900">Envio direto no WhatsApp</h3>
+            <p class="text-sm text-cacau-600 leading-relaxed">
+              Sem cadastros longos: sua lista de produtos ou reserva de horário vai pronta e formatada para nossa equipe confirmar na hora.
+            </p>
+          </div>
+
+          <div class="rounded-3xl bg-areia border border-areiaEscura p-6 sm:p-7 space-y-3">
+            <span class="w-10 h-10 rounded-2xl bg-cacau-900 text-creme flex items-center justify-center font-editorial font-bold text-lg">
+              03
+            </span>
+            <h3 class="text-xl font-semibold text-cacau-900">Entrega local ou retirada calma</h3>
+            <p class="text-sm text-cacau-600 leading-relaxed">
+              Entregamos grátis na cidade acima de R$ 80,00 ou deixamos tudo separado na loja para retirada rápida no balcão.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Banner Mostruário Prisma Digital -->
+  <section class="bg-cacau-900 text-creme py-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
+      <p class="font-editorial text-2xl sm:text-3xl font-semibold">Quer uma página como esta para o seu pet shop?</p>
+      <p class="text-sm sm:text-base text-creme/75 max-w-2xl mx-auto leading-relaxed">Este site é um modelo demonstrativo da <strong class="text-creme">Prisma Digital</strong>. Entregamos sua página personalizada com domínio próprio, seus produtos, seus preços, agendamento de banho &amp; tosa e botão direto para o WhatsApp da sua loja.</p>
+      <a href="https://www.prismadigital.net.br" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-terracota-500 text-creme font-semibold text-sm sm:text-base hover:bg-terracota-600 transition-colors">Conhecer planos na Prisma Digital →</a>
+      <p class="text-xs text-creme/60">Mostruário Prisma Digital • Empório Pet + Banho &amp; Tosa</p>
+    </div>
+  </section>
+
+  <!-- RODAPÉ COMPLETO -->
+  <footer class="bg-cacau-900 text-creme pt-14 pb-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-cacau-700">
+        <div class="md:col-span-5 space-y-4">
+          <div class="flex items-center gap-3">
+            <span class="w-9 h-9 rounded-xl bg-terracota-500 flex items-center justify-center text-creme">
+              <svg class="w-5 h-5" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+                <circle cx="9.2" cy="10.5" r="2.1" fill="currentColor" />
+                <circle cx="14" cy="8.6" r="2.2" fill="currentColor" />
+                <circle cx="18.8" cy="10.5" r="2.1" fill="currentColor" />
+                <path d="M14 13.4c-3.2 0-5.6 2.1-5.6 4.6 0 1.8 1.5 2.9 3.3 2.9 1 0 1.7-.4 2.3-.4.6 0 1.3.4 2.3.4 1.8 0 3.3-1.1 3.3-2.9 0-2.5-2.4-4.6-5.6-4.6z" fill="currentColor" />
+              </svg>
+            </span>
+            <span class="font-editorial text-2xl font-semibold text-creme">Pet Friend</span>
+          </div>
+          <p class="text-sm text-creme/75 leading-relaxed max-w-sm">
+            Alimentação, higiene, saúde/farmácia, acessórios e estação sensorial de banho &amp; tosa para cães e gatos.
+          </p>
+        </div>
+
+        <div class="md:col-span-4 space-y-2 text-sm">
+          <h3 class="text-xs font-bold uppercase tracking-widest text-ambar-400">Endereço &amp; Horários</h3>
+          <p class="text-creme">Rua das Paineiras, 240 — Centro, Lorena/SP</p>
+          <p class="text-creme/75">Segunda a Sábado · 08h00 às 19h00</p>
+          <p class="text-creme/75">Entrega local grátis acima de R$ 80,00</p>
+        </div>
+
+        <div class="md:col-span-3 space-y-3 text-sm">
+          <h3 class="text-xs font-bold uppercase tracking-widest text-ambar-400">Atendimento Direto</h3>
+          <a
+            href="https://wa.me/5512999990000"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-terracota-500 text-creme font-semibold hover:bg-terracota-600 transition-colors"
+          >
+            WhatsApp (12) 99999-0000
+          </a>
+          <div class="flex items-center gap-3 pt-1 text-xs text-creme/70">
+            <a href="#catalogo" class="hover:text-ambar-400">Catálogo</a>
+            <span>·</span>
+            <a href="#banho-e-tosa" class="hover:text-ambar-400">Banho &amp; Tosa</a>
+            <span>·</span>
+            <a href="#como-funciona" class="hover:text-ambar-400">Como Funciona</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-creme/65">
+        <p>© <span id="ano-rodape">2026</span> Pet Friend. Todos os direitos reservados.</p>
+        <p>Mostruário Prisma Digital • Cuidado sereno e prático para cães e gatos.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- BOTÃO FLUTUANTE DA SACOLA (MOBILE / RÁPIDO) -->
+  <button
+    type="button"
+    onclick="abrirCarrinho()"
+    aria-label="Abrir sacola de compras"
+    class="fixed bottom-5 right-5 z-30 inline-flex items-center gap-2.5 px-5 py-3.5 rounded-full bg-cacau-900 text-creme shadow-lg border border-cacau-700 hover:bg-terracota-500 transition-colors cursor-pointer"
+  >
+    <svg class="w-5 h-5 text-ambar-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M6 7h12l1 13H5L6 7zM9 7V5a3 3 0 0 1 6 0v2" />
+    </svg>
+    <span class="text-sm font-semibold">Sacola</span>
+    <span id="contador-flutuante" class="px-2 py-0.5 rounded-full bg-ambar-500 text-cacau-900 text-xs font-bold">0</span>
+  </button>
+
+  <!-- GAVETA LATERAL (DRAWER) DO CARRINHO WHATSAPP -->
+  <div
+    id="drawer-carrinho"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="titulo-sacola"
+    class="fixed inset-0 z-50 hidden justify-end bg-cacau-900/60 backdrop-blur-xs"
+    onclick="fecharCarrinhoFora(event)"
+  >
+    <div class="w-full max-w-md bg-creme h-full flex flex-col justify-between shadow-2xl border-l border-areiaEscura">
+      <!-- Topo da Sacola -->
+      <div class="p-5 sm:p-6 border-b border-areiaEscura flex items-center justify-between">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-widest text-terracota-500">Pedido Rápido</span>
+          <h3 id="titulo-sacola" class="text-2xl font-semibold text-cacau-900">Sua Sacola Pet Friend</h3>
+        </div>
+        <button
+          type="button"
+          aria-label="Fechar sacola"
+          onclick="fecharCarrinho()"
+          class="p-2 rounded-xl text-cacau-700 hover:bg-areia transition-colors cursor-pointer"
+        >
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Conteúdo Rolável da Sacola -->
+      <div class="flex-1 overflow-y-auto p-5 sm:p-6 space-y-6">
+        <!-- Barra de Progresso Frete Grátis -->
+        <div class="rounded-2xl bg-areia border border-areiaEscura p-4 space-y-2">
+          <p id="drawer-frete-status" class="text-xs font-semibold text-cacau-900">
+            Faltam R$ 80,00 para entrega local grátis!
+          </p>
+          <div class="w-full h-2 rounded-full bg-areiaEscura overflow-hidden">
+            <div id="drawer-frete-progresso" class="h-full bg-terracota-500 transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- Lista de Itens no Carrinho -->
+        <div id="lista-itens-carrinho" class="space-y-3"></div>
+
+        <!-- Opção de Entrega ou Retirada + Dados do Cliente -->
+        <div id="bloco-checkout-carrinho" class="hidden space-y-4 pt-4 border-t border-areiaEscura">
+          <div>
+            <span class="block text-xs font-bold uppercase tracking-wider text-cacau-700 mb-2">
+              Como deseja receber?
+            </span>
+            <div class="grid grid-cols-2 gap-2.5">
+              <button
+                type="button"
+                id="btn-modalidade-entrega"
+                onclick="selecionarModalidade('entrega')"
+                class="p-3 rounded-xl border-2 border-terracota-500 bg-areia text-left cursor-pointer"
+              >
+                <span class="block text-xs font-bold text-cacau-900">Entrega Local</span>
+                <span class="block text-[11px] text-cacau-600">Grátis acima de R$ 80</span>
+              </button>
+              <button
+                type="button"
+                id="btn-modalidade-retirada"
+                onclick="selecionarModalidade('retirada')"
+                class="p-3 rounded-xl border border-areiaEscura bg-creme text-left cursor-pointer"
+              >
+                <span class="block text-xs font-bold text-cacau-900">Retirar na Loja</span>
+                <span class="block text-[11px] text-cacau-600">Sem taxa · Balcão rápido</span>
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <label for="carrinho-cliente" class="block text-xs font-bold uppercase tracking-wider text-cacau-700 mb-1.5">
+              Seu nome
+            </label>
+            <input
+              id="carrinho-cliente"
+              type="text"
+              placeholder="Ex.: Mariana Costa"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-areia border border-areiaEscura text-sm text-cacau-900 placeholder-cacau-500 focus:outline-none focus:border-terracota-500"
+            />
+          </div>
+
+          <div id="campo-endereco-carrinho">
+            <label for="carrinho-endereco" class="block text-xs font-bold uppercase tracking-wider text-cacau-700 mb-1.5">
+              Endereço para entrega
+            </label>
+            <input
+              id="carrinho-endereco"
+              type="text"
+              placeholder="Rua, número e bairro"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-areia border border-areiaEscura text-sm text-cacau-900 placeholder-cacau-500 focus:outline-none focus:border-terracota-500"
+            />
+          </div>
+
+          <div>
+            <label for="carrinho-pagamento" class="block text-xs font-bold uppercase tracking-wider text-cacau-700 mb-1.5">
+              Forma de pagamento
+            </label>
+            <select
+              id="carrinho-pagamento"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-areia border border-areiaEscura text-sm text-cacau-900 focus:outline-none focus:border-terracota-500"
+            >
+              <option value="Pix">Pix</option>
+              <option value="Cartão de Crédito na Entrega/Balcão">Cartão de Crédito</option>
+              <option value="Cartão de Débito na Entrega/Balcão">Cartão de Débito</option>
+              <option value="Dinheiro">Dinheiro</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Rodapé da Sacola com Totais e Botão WhatsApp -->
+      <div id="rodape-carrinho" class="hidden p-5 sm:p-6 border-t border-areiaEscura bg-areia space-y-4">
+        <div class="space-y-1.5 text-sm">
+          <div class="flex justify-between text-cacau-700">
+            <span>Subtotal</span>
+            <span id="carrinho-subtotal">R$ 0,00</span>
+          </div>
+          <div class="flex justify-between text-cacau-700">
+            <span>Taxa de entrega</span>
+            <span id="carrinho-frete">R$ 8,00</span>
+          </div>
+          <div class="flex justify-between text-base font-bold text-cacau-900 pt-2 border-t border-areiaEscura">
+            <span>Total</span>
+            <span id="carrinho-total" class="font-editorial text-xl text-terracota-600">R$ 0,00</span>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          onclick="finalizarPedidoWhatsApp()"
+          class="w-full py-3.5 px-5 rounded-full bg-terracota-500 text-creme font-semibold text-sm hover:bg-terracota-600 transition-colors flex items-center justify-center gap-2 cursor-pointer"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+          </svg>
+          Enviar Pedido no WhatsApp
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- NOTIFICAÇÃO DISCRETA (TOAST) SEM ALERT -->
+  <div
+    id="toast-notificacao"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-20 right-5 z-50 hidden max-w-xs rounded-2xl bg-cacau-900 text-creme border border-ambar-500 px-4 py-3 text-xs sm:text-sm shadow-xl"
+  ></div>
+
+  <!-- LÓGICA COMPLETA DO CATÁLOGO, CARRINHO WHATSAPP E AGENDAMENTO DE BANHO & TOSA -->
+  <script>
+    const WHATSAPP_LOJA = '5512999990000';
+    const LIMITE_FRETE_GRATIS = 80;
+    const VALOR_FRETE_PADRAO = 8;
+
+    // 16 produtos divididos exatamente nas 4 categorias solicitadas
+    const PRODUTOS = [
+      // Alimentação
+      {
+        id: 'ali-1',
+        categoria: 'Alimentação',
+        nome: 'Ração Super Premium Cães Adultos',
+        unidade: 'Saco 15 kg',
+        descricao: 'Proteína de alta digestibilidade, prebióticos e ômegas para energia e pelagem brilhante.',
+        preco: 189.90
+      },
+      {
+        id: 'ali-2',
+        categoria: 'Alimentação',
+        nome: 'Ração Gatos Castrados Salmão',
+        unidade: 'Saco 10 kg',
+        descricao: 'Controle de peso e equilíbrio mineral para saúde urinária de gatos adultos castrados.',
+        preco: 164.50
+      },
+      {
+        id: 'ali-3',
+        categoria: 'Alimentação',
+        nome: 'Sachê Úmido Gourmet Mix',
+        unidade: 'Caixa com 6 un. (85g)',
+        descricao: 'Pedaços cozidos ao vapor em molho natural, ideal para aumentar a hidratação diária.',
+        preco: 26.90
+      },
+      {
+        id: 'ali-4',
+        categoria: 'Alimentação',
+        nome: 'Petisco Natural Desidratado',
+        unidade: 'Pacote 120 g',
+        descricao: 'Tiras 100% carne desidratada lentamente, sem conservantes ou corantes artificiais.',
+        preco: 22.00
+      },
+
+      // Higiene
+      {
+        id: 'hig-1',
+        categoria: 'Higiene',
+        nome: 'Areia Sanitária Biodegradável',
+        unidade: 'Pacote 4 kg',
+        descricao: 'Grãos finos de origem vegetal com formação rápida de torrões firmes e zero poeira.',
+        preco: 38.90
+      },
+      {
+        id: 'hig-2',
+        categoria: 'Higiene',
+        nome: 'Tapete Higiênico Super Absorvente',
+        unidade: 'Pacote 30 un. (80x60cm)',
+        descricao: 'Camada dupla com gel absorvente, atrativo canino suave e fitas adesivas firmes.',
+        preco: 64.90
+      },
+      {
+        id: 'hig-3',
+        categoria: 'Higiene',
+        nome: 'Shampoo Neutro Aveia & Camomila',
+        unidade: 'Frasco 500 ml',
+        descricao: 'Fórmula hipoalergênica de pH balanceado para pele sensível de cães e gatos.',
+        preco: 34.50
+      },
+      {
+        id: 'hig-4',
+        categoria: 'Higiene',
+        nome: 'Lenço Umedecido Hipoalergênico',
+        unidade: 'Embalagem 75 un.',
+        descricao: 'Limpeza prática de patas, focinho e pelagem após passeios, sem álcool ou parabenos.',
+        preco: 19.90
+      },
+
+      // Saúde / Farmácia
+      {
+        id: 'sau-1',
+        categoria: 'Saúde / Farmácia',
+        nome: 'Antipulgas e Carrapatos Mastigável',
+        unidade: '1 tablete palatável',
+        descricao: 'Proteção sistêmica rápida e duradoura por até 35 dias com sabor suave.',
+        preco: 79.90
+      },
+      {
+        id: 'sau-2',
+        categoria: 'Saúde / Farmácia',
+        nome: 'Vermífugo Amplo Espectro',
+        unidade: 'Caixa com 4 comp.',
+        descricao: 'Combate vermes redondos e chatos com dose única conforme o peso do animal.',
+        preco: 42.00
+      },
+      {
+        id: 'sau-3',
+        categoria: 'Saúde / Farmácia',
+        nome: 'Suplemento Ômega 3 Pele & Pelagem',
+        unidade: 'Frasco 60 cápsulas',
+        descricao: 'Ácidos graxos essenciais EPA e DHA para reduzir queda de pelos e fortalecer a barreira cutânea.',
+        preco: 58.50
+      },
+      {
+        id: 'sau-4',
+        categoria: 'Saúde / Farmácia',
+        nome: 'Solução Otológica Limpeza Auricular',
+        unidade: 'Frasco 100 ml',
+        descricao: 'Higienização suave do conduto auditivo externo, removendo cerúmen e prevenindo odores.',
+        preco: 46.90
+      },
+
+      // Acessórios
+      {
+        id: 'ace-1',
+        categoria: 'Acessórios',
+        nome: 'Cama Nuvem Pelúcia Média',
+        unidade: '65 cm diâmetro · Terracota',
+        descricao: 'Bordas elevadas macias para apoio da cabeça e fundo impermeável antiderrapante.',
+        preco: 119.00
+      },
+      {
+        id: 'ace-2',
+        categoria: 'Acessórios',
+        nome: 'Coleira Peitoral Ergonômica + Guia',
+        unidade: 'Ajustável · Guia 1,5m',
+        descricao: 'Distribui a pressão no peito sem forçar o pescoço, com fecho duplo reforçado.',
+        preco: 74.90
+      },
+      {
+        id: 'ace-3',
+        categoria: 'Acessórios',
+        nome: 'Comedouro Inox Antiderrapante Duplo',
+        unidade: '2 tigelas de 450 ml',
+        descricao: 'Tigelas removíveis em aço inox higiênico com base estável que evita deslizes.',
+        preco: 54.00
+      },
+      {
+        id: 'ace-4',
+        categoria: 'Acessórios',
+        nome: 'Arranhador Torre com Sisal',
+        unidade: 'Altura 58 cm · Corda natural',
+        descricao: 'Poste revestido em sisal natural trançado com base pesada e bolinha suspensa.',
+        preco: 96.00
+      }
+    ];
+
+    // Estado do Catálogo e Carrinho
+    let categoriaAtiva = 'Todos';
+    const quantidadesSelecionadas = {};
+    const carrinho = {};
+    let modalidadeRecebimento = 'entrega';
+
+    // Serviços e preços dinâmicos por porte para Banho & Tosa
+    const SERVICOS_BANHO = [
+      {
+        id: 'banho-completo',
+        nome: 'Banho Completo',
+        descricao: 'Banho morno sensorial, limpeza de ouvidos, corte de unhas e secagem silenciosa.',
+        duracao: '1h15',
+        precos: { pequeno: 65, medio: 85, grande: 110 }
+      },
+      {
+        id: 'banho-higienica',
+        nome: 'Banho + Tosa Higiênica',
+        descricao: 'Banho completo somado à aparagem delicada das patinhas, região íntima e face.',
+        duracao: '1h30',
+        precos: { pequeno: 80, medio: 100, grande: 130 }
+      },
+      {
+        id: 'banho-tosa-geral',
+        nome: 'Banho + Tosa na Tesoura/Máquina',
+        descricao: 'Acabamento personalizado respeitando o padrão da raça e o conforto térmico.',
+        duracao: '2h00',
+        precos: { pequeno: 115, medio: 140, grande: 175 }
+      },
+      {
+        id: 'hidratacao',
+        nome: 'Hidratação Profunda',
+        descricao: 'Banho completo com máscara nutritiva de manteiga de karité para desembaraço e brilho.',
+        duracao: '1h40',
+        precos: { pequeno: 95, medio: 120, grande: 150 }
+      }
+    ];
+
+    const NOMES_PORTE = {
+      pequeno: 'Pequeno (até 10kg)',
+      medio: 'Médio (10kg a 25kg)',
+      grande: 'Grande (+25kg)'
+    };
+
+    let porteSelecionado = 'pequeno';
+    let servicoBanhoSelecionado = 'banho-completo';
+
+    // Formata valores em Real (BRL)
+    function formatarMoeda(valor) {
+      return valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    // Ícone SVG editorial por categoria
+    function iconeCategoriaSVG(categoria) {
+      if (categoria === 'Alimentação') {
+        return `<svg class="w-4 h-4 text-terracota-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 12h16a8 8 0 0 1-16 0zM9 8c0-1.4.8-2.2.8-3.5M14 8c0-1.4.8-2.2.8-3.5"/></svg>`;
+      }
+      if (categoria === 'Higiene') {
+        return `<svg class="w-4 h-4 text-ambar-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3.5C8.5 8 6 11.2 6 14.2a6 6 0 0 0 12 0c0-3-2.5-6.2-6-10.7z"/></svg>`;
+      }
+      if (categoria === 'Saúde / Farmácia') {
+        return `<svg class="w-4 h-4 text-terracota-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14M5 12h14"/></svg>`;
+      }
+      return `<svg class="w-4 h-4 text-cacau-800" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="7"/><path stroke-linecap="round" d="M12 8v4l2.5 2.5"/></svg>`;
+    }
+
+    // Seleciona aba de categoria
+    function selecionarCategoria(categoria) {
+      categoriaAtiva = categoria;
+      document.querySelectorAll('.aba-categoria').forEach((btn) => {
+        const ativa = btn.dataset.categoria === categoria;
+        btn.className = ativa
+          ? 'aba-categoria shrink-0 px-5 py-2.5 rounded-full text-sm font-semibold bg-cacau-900 text-creme transition-colors cursor-pointer'
+          : 'aba-categoria shrink-0 px-5 py-2.5 rounded-full text-sm font-semibold bg-areia text-cacau-800 border border-areiaEscura hover:bg-areiaEscura transition-colors cursor-pointer';
+      });
+      filtrarCatalogo();
+    }
+
+    function limparFiltros() {
+      const inputBusca = document.getElementById('busca-produtos');
+      if (inputBusca) inputBusca.value = '';
+      selecionarCategoria('Todos');
+    }
+
+    // Filtra e renderiza os cards de produtos
+    function filtrarCatalogo() {
+      const grid = document.getElementById('grid-produtos');
+      const vazio = document.getElementById('estado-vazio-produtos');
+      const termo = (document.getElementById('busca-produtos')?.value || '').trim().toLowerCase();
+      if (!grid) return;
+
+      const filtrados = PRODUTOS.filter((produto) => {
+        const bateCategoria = categoriaAtiva === 'Todos' || produto.categoria === categoriaAtiva;
+        const bateBusca =
+          !termo ||
+          produto.nome.toLowerCase().includes(termo) ||
+          produto.descricao.toLowerCase().includes(termo) ||
+          produto.categoria.toLowerCase().includes(termo);
+        return bateCategoria && bateBusca;
+      });
+
+      if (filtrados.length === 0) {
+        grid.innerHTML = '';
+        if (vazio) vazio.classList.remove('hidden');
+        return;
+      }
+
+      if (vazio) vazio.classList.add('hidden');
+
+      grid.innerHTML = filtrados
+        .map((produto) => {
+          const qtd = quantidadesSelecionadas[produto.id] || 1;
+          return `
+            <article class="card-produto rounded-3xl bg-creme border border-areiaEscura p-5 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-3.5">
+                  <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-areia text-cacau-800 text-xs font-semibold">
+                    ${iconeCategoriaSVG(produto.categoria)}
+                    ${produto.categoria}
+                  </span>
+                </div>
+
+                <h3 class="text-lg font-semibold text-cacau-900 leading-snug">
+                  ${produto.nome}
+                </h3>
+                <p class="text-xs font-semibold text-terracota-600 mt-1">
+                  ${produto.unidade}
+                </p>
+                <p class="text-xs sm:text-sm text-cacau-600 mt-2.5 leading-relaxed">
+                  ${produto.descricao}
+                </p>
+              </div>
+
+              <div class="pt-5 mt-5 border-t border-areiaEscura space-y-3.5">
+                <div class="flex items-baseline justify-between">
+                  <span class="text-xs text-cacau-600">Valor unitário</span>
+                  <span class="font-editorial text-xl font-bold text-cacau-900">
+                    ${formatarMoeda(produto.preco)}
+                  </span>
+                </div>
+
+                <div class="flex items-center gap-2">
+                  <!-- Controle de quantidade (+/-) -->
+                  <div class="inline-flex items-center rounded-full bg-areia border border-areiaEscura p-1">
+                    <button
+                      type="button"
+                      aria-label="Diminuir quantidade de ${produto.nome}"
+                      onclick="alterarQuantidadeCard('${produto.id}', -1)"
+                      class="w-7 h-7 rounded-full flex items-center justify-center text-cacau-900 hover:bg-areiaEscura font-bold text-sm cursor-pointer"
+                    >
+                      −
+                    </button>
+                    <span id="qtd-card-${produto.id}" class="w-7 text-center text-xs font-bold text-cacau-900">
+                      ${qtd}
+                    </span>
+                    <button
+                      type="button"
+                      aria-label="Aumentar quantidade de ${produto.nome}"
+                      onclick="alterarQuantidadeCard('${produto.id}', 1)"
+                      class="w-7 h-7 rounded-full flex items-center justify-center text-cacau-900 hover:bg-areiaEscura font-bold text-sm cursor-pointer"
+                    >
+                      +
+                    </button>
+                  </div>
+
+                  <button
+                    type="button"
+                    onclick="adicionarAoCarrinho('${produto.id}')"
+                    class="flex-1 py-2.5 px-3.5 rounded-full bg-terracota-500 text-creme text-xs font-semibold hover:bg-terracota-600 transition-colors cursor-pointer"
+                  >
+                    Adicionar
+                  </button>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    function alterarQuantidadeCard(produtoId, delta) {
+      const atual = quantidadesSelecionadas[produtoId] || 1;
+      const nova = Math.max(1, Math.min(20, atual + delta));
+      quantidadesSelecionadas[produtoId] = nova;
+      const span = document.getElementById(`qtd-card-${produtoId}`);
+      if (span) span.textContent = nova;
+    }
+
+    function adicionarAoCarrinho(produtoId) {
+      const produto = PRODUTOS.find((p) => p.id === produtoId);
+      if (!produto) return;
+
+      const qtd = quantidadesSelecionadas[produtoId] || 1;
+      carrinho[produtoId] = (carrinho[produtoId] || 0) + qtd;
+      quantidadesSelecionadas[produtoId] = 1;
+
+      const spanCard = document.getElementById(`qtd-card-${produtoId}`);
+      if (spanCard) spanCard.textContent = '1';
+
+      atualizarInterfaceCarrinho();
+      mostrarToast(`${qtd}x ${produto.nome} adicionado à sacola.`);
+    }
+
+    function alterarQuantidadeCarrinho(produtoId, delta) {
+      if (!carrinho[produtoId]) return;
+      const nova = carrinho[produtoId] + delta;
+      if (nova <= 0) {
+        delete carrinho[produtoId];
+      } else {
+        carrinho[produtoId] = nova;
+      }
+      atualizarInterfaceCarrinho();
+    }
+
+    function selecionarModalidade(modalidade) {
+      modalidadeRecebimento = modalidade;
+      const btnEntrega = document.getElementById('btn-modalidade-entrega');
+      const btnRetirada = document.getElementById('btn-modalidade-retirada');
+      const campoEndereco = document.getElementById('campo-endereco-carrinho');
+
+      if (btnEntrega && btnRetirada) {
+        if (modalidade === 'entrega') {
+          btnEntrega.className = 'p-3 rounded-xl border-2 border-terracota-500 bg-areia text-left cursor-pointer';
+          btnRetirada.className = 'p-3 rounded-xl border border-areiaEscura bg-creme text-left cursor-pointer';
+          if (campoEndereco) campoEndereco.classList.remove('hidden');
+        } else {
+          btnRetirada.className = 'p-3 rounded-xl border-2 border-terracota-500 bg-areia text-left cursor-pointer';
+          btnEntrega.className = 'p-3 rounded-xl border border-areiaEscura bg-creme text-left cursor-pointer';
+          if (campoEndereco) campoEndereco.classList.add('hidden');
+        }
+      }
+      atualizarInterfaceCarrinho();
+    }
+
+    function atualizarInterfaceCarrinho() {
+      const entradas = Object.entries(carrinho);
+      let totalItens = 0;
+      let subtotal = 0;
+
+      entradas.forEach(([id, qtd]) => {
+        const prod = PRODUTOS.find((p) => p.id === id);
+        if (prod) {
+          totalItens += qtd;
+          subtotal += prod.preco * qtd;
+        }
+      });
+
+      // Atualiza contadores
+      ['contador-carrinho', 'contador-flutuante', 'contador-barra-catalogo'].forEach((elId) => {
+        const el = document.getElementById(elId);
+        if (el) el.textContent = totalItens;
+      });
+
+      // Atualiza barra de progresso de frete grátis
+      const faltaFrete = Math.max(0, LIMITE_FRETE_GRATIS - subtotal);
+      const percentual = Math.min(100, (subtotal / LIMITE_FRETE_GRATIS) * 100);
+      const progressoEl = document.getElementById('drawer-frete-progresso');
+      const statusFreteDrawer = document.getElementById('drawer-frete-status');
+      const statusFreteCatalogo = document.getElementById('barra-frete-texto');
+
+      if (progressoEl) progressoEl.style.width = `${percentual}%`;
+
+      const textoFrete =
+        subtotal >= LIMITE_FRETE_GRATIS
+          ? 'Parabéns! Seu pedido já garantiu entrega local grátis.'
+          : subtotal === 0
+            ? 'Adicione itens à sacola para calcular o frete ou escolher retirada na loja.'
+            : `Faltam ${formatarMoeda(faltaFrete)} para você ganhar entrega local grátis.`;
+
+      if (statusFreteDrawer) statusFreteDrawer.textContent = textoFrete;
+      if (statusFreteCatalogo) statusFreteCatalogo.textContent = textoFrete;
+
+      // Renderiza lista dentro da gaveta
+      const listaEl = document.getElementById('lista-itens-carrinho');
+      const blocoCheckout = document.getElementById('bloco-checkout-carrinho');
+      const rodapeCarrinho = document.getElementById('rodape-carrinho');
+
+      if (!listaEl) return;
+
+      if (entradas.length === 0) {
+        listaEl.innerHTML = `
+          <div class="rounded-2xl bg-areia/70 border border-areiaEscura p-8 text-center space-y-2">
+            <p class="font-editorial text-lg font-semibold text-cacau-900">Sua sacola está vazia</p>
+            <p class="text-xs text-cacau-600">Explore os produtos do catálogo e adicione o que seu pet precisa.</p>
+          </div>
+        `;
+        if (blocoCheckout) blocoCheckout.classList.add('hidden');
+        if (rodapeCarrinho) rodapeCarrinho.classList.add('hidden');
+        return;
+      }
+
+      if (blocoCheckout) blocoCheckout.classList.remove('hidden');
+      if (rodapeCarrinho) rodapeCarrinho.classList.remove('hidden');
+
+      listaEl.innerHTML = entradas
+        .map(([id, qtd]) => {
+          const prod = PRODUTOS.find((p) => p.id === id);
+          if (!prod) return '';
+          return `
+            <div class="rounded-2xl bg-areia border border-areiaEscura p-3.5 flex items-center justify-between gap-3">
+              <div class="min-w-0">
+                <p class="text-xs font-bold text-cacau-900 truncate">${prod.nome}</p>
+                <p class="text-[11px] text-cacau-600">${prod.unidade} · ${formatarMoeda(prod.preco)} un.</p>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <button
+                  type="button"
+                  aria-label="Remover uma unidade"
+                  onclick="alterarQuantidadeCarrinho('${id}', -1)"
+                  class="w-7 h-7 rounded-full bg-creme border border-areiaEscura text-cacau-900 font-bold text-xs cursor-pointer"
+                >
+                  −
+                </button>
+                <span class="w-5 text-center text-xs font-bold text-cacau-900">${qtd}</span>
+                <button
+                  type="button"
+                  aria-label="Adicionar uma unidade"
+                  onclick="alterarQuantidadeCarrinho('${id}', 1)"
+                  class="w-7 h-7 rounded-full bg-creme border border-areiaEscura text-cacau-900 font-bold text-xs cursor-pointer"
+                >
+                  +
+                </button>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+
+      const taxaEntrega =
+        modalidadeRecebimento === 'retirada' || subtotal >= LIMITE_FRETE_GRATIS ? 0 : VALOR_FRETE_PADRAO;
+      const totalGeral = subtotal + taxaEntrega;
+
+      const subEl = document.getElementById('carrinho-subtotal');
+      const freteEl = document.getElementById('carrinho-frete');
+      const totalEl = document.getElementById('carrinho-total');
+
+      if (subEl) subEl.textContent = formatarMoeda(subtotal);
+      if (freteEl) {
+        freteEl.textContent =
+          modalidadeRecebimento === 'retirada'
+            ? 'Retirada (Grátis)'
+            : taxaEntrega === 0
+              ? 'Grátis'
+              : formatarMoeda(taxaEntrega);
+      }
+      if (totalEl) totalEl.textContent = formatarMoeda(totalGeral);
+    }
+
+    function finalizarPedidoWhatsApp() {
+      const entradas = Object.entries(carrinho);
+      if (entradas.length === 0) return;
+
+      const cliente = (document.getElementById('carrinho-cliente')?.value || '').trim() || 'Cliente';
+      const endereco = (document.getElementById('carrinho-endereco')?.value || '').trim();
+      const pagamento = document.getElementById('carrinho-pagamento')?.value || 'Pix';
+
+      if (modalidadeRecebimento === 'entrega' && !endereco) {
+        mostrarToast('Informe o endereço para entrega local ou selecione Retirar na Loja.');
+        document.getElementById('carrinho-endereco')?.focus();
+        return;
+      }
+
+      let subtotal = 0;
+      const linhasItens = entradas.map(([id, qtd]) => {
+        const prod = PRODUTOS.find((p) => p.id === id);
+        const totalItem = prod.preco * qtd;
+        subtotal += totalItem;
+        return `• ${qtd}x ${prod.nome} (${prod.unidade}) — ${formatarMoeda(totalItem)}`;
+      });
+
+      const taxaEntrega =
+        modalidadeRecebimento === 'retirada' || subtotal >= LIMITE_FRETE_GRATIS ? 0 : VALOR_FRETE_PADRAO;
+      const totalGeral = subtotal + taxaEntrega;
+
+      const textoRecebimento =
+        modalidadeRecebimento === 'retirada'
+          ? 'Retirada na loja (Balcão rápido)'
+          : `Entrega local: ${endereco} (${taxaEntrega === 0 ? 'Frete grátis' : formatarMoeda(taxaEntrega)})`;
+
+      const mensagem = [
+        `Olá, Pet Friend! Gostaria de fazer um pedido:`,
+        ``,
+        ...linhasItens,
+        ``,
+        `Subtotal: ${formatarMoeda(subtotal)}`,
+        `Recebimento: ${textoRecebimento}`,
+        `Pagamento: ${pagamento}`,
+        `Total: ${formatarMoeda(totalGeral)}`,
+        `Nome: ${cliente}`
+      ].join('\n');
+
+      const url = `https://wa.me/${WHATSAPP_LOJA}?text=${encodeURIComponent(mensagem)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    // Controles do Drawer do Carrinho
+    function abrirCarrinho() {
+      const drawer = document.getElementById('drawer-carrinho');
+      if (!drawer) return;
+      drawer.classList.remove('hidden');
+      drawer.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function fecharCarrinho() {
+      const drawer = document.getElementById('drawer-carrinho');
+      if (!drawer) return;
+      drawer.classList.add('hidden');
+      drawer.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function fecharCarrinhoFora(evento) {
+      if (evento.target === document.getElementById('drawer-carrinho')) {
+        fecharCarrinho();
+      }
+    }
+
+    // SISTEMA DE AGENDAMENTO DE BANHO & TOSA
+    function renderizarServicosBanho() {
+      const container = document.getElementById('lista-servicos-banho');
+      if (!container) return;
+
+      container.innerHTML = SERVICOS_BANHO.map((srv) => {
+        const selecionado = srv.id === servicoBanhoSelecionado;
+        const precoAtual = srv.precos[porteSelecionado];
+        return `
+          <button
+            type="button"
+            onclick="selecionarServicoBanho('${srv.id}')"
+            class="text-left p-4 rounded-2xl transition-all cursor-pointer ${
+              selecionado
+                ? 'border-2 border-terracota-500 bg-areia'
+                : 'border border-areiaEscura bg-creme hover:bg-areia'
+            }"
+          >
+            <div class="flex items-start justify-between gap-2">
+              <span class="text-sm font-bold text-cacau-900">${srv.nome}</span>
+              <span class="text-sm font-bold text-terracota-600 shrink-0">${formatarMoeda(precoAtual)}</span>
+            </div>
+            <p class="text-xs text-cacau-600 mt-1.5 leading-relaxed">${srv.descricao}</p>
+            <span class="inline-block text-[11px] font-semibold text-cacau-700 mt-2">
+              Tempo médio: ${srv.duracao}
+            </span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selecionarPorte(porte) {
+      porteSelecionado = porte;
+      document.querySelectorAll('.btn-porte').forEach((btn) => {
+        const ativo = btn.dataset.porte === porte;
+        btn.className = ativo
+          ? 'btn-porte text-left p-4 rounded-2xl border-2 border-terracota-500 bg-areia transition-all cursor-pointer'
+          : 'btn-porte text-left p-4 rounded-2xl border border-areiaEscura bg-creme hover:bg-areia transition-all cursor-pointer';
+      });
+      renderizarServicosBanho();
+      atualizarResumoBanho();
+    }
+
+    function selecionarServicoBanho(servicoId) {
+      servicoBanhoSelecionado = servicoId;
+      renderizarServicosBanho();
+      atualizarResumoBanho();
+    }
+
+    function formatarDataBR(dataISO) {
+      if (!dataISO || !dataISO.includes('-')) return 'A combinar';
+      const [ano, mes, dia] = dataISO.split('-');
+      return `${dia}/${mes}/${ano}`;
+    }
+
+    function gerarMensagemBanho() {
+      const servicoObj = SERVICOS_BANHO.find((s) => s.id === servicoBanhoSelecionado) || SERVICOS_BANHO[0];
+      const valor = servicoObj.precos[porteSelecionado];
+      const dataISO = document.getElementById('agendamento-data')?.value || '';
+      const horario = document.getElementById('agendamento-horario')?.value || 'Manhã · 08h30';
+      const nomePet = (document.getElementById('agendamento-nome-pet')?.value || '').trim();
+      const especie = (document.getElementById('agendamento-especie')?.value || '').trim();
+      const obs = (document.getElementById('agendamento-obs')?.value || '').trim();
+
+      const identificacaoPet = nomePet
+        ? `${nomePet}${especie ? ` (${especie})` : ''}`
+        : especie || 'Não informado';
+
+      return [
+        `Olá, Pet Friend! Gostaria de agendar Banho & Tosa:`,
+        `• Serviço: ${servicoObj.nome}`,
+        `• Porte: ${NOMES_PORTE[porteSelecionado]}`,
+        `• Data e Horário: ${formatarDataBR(dataISO)} às ${horario}`,
+        `• Pet: ${identificacaoPet}`,
+        `• Valor estimado: ${formatarMoeda(valor)}`,
+        obs ? `• Observações: ${obs}` : null
+      ]
+        .filter(Boolean)
+        .join('\n');
+    }
+
+    function atualizarResumoBanho() {
+      const servicoObj = SERVICOS_BANHO.find((s) => s.id === servicoBanhoSelecionado) || SERVICOS_BANHO[0];
+      const valor = servicoObj.precos[porteSelecionado];
+      const dataISO = document.getElementById('agendamento-data')?.value || '';
+      const horario = document.getElementById('agendamento-horario')?.value || '';
+      const nomePet = (document.getElementById('agendamento-nome-pet')?.value || '').trim();
+      const especie = (document.getElementById('agendamento-especie')?.value || '').trim();
+
+      const elServico = document.getElementById('resumo-servico');
+      const elPorte = document.getElementById('resumo-porte');
+      const elDataHora = document.getElementById('resumo-data-hora');
+      const elPet = document.getElementById('resumo-pet');
+      const elDuracao = document.getElementById('resumo-duracao');
+      const elValor = document.getElementById('resumo-valor');
+      const elPrevia = document.getElementById('previa-msg-banho');
+
+      if (elServico) elServico.textContent = servicoObj.nome;
+      if (elPorte) elPorte.textContent = NOMES_PORTE[porteSelecionado];
+      if (elDataHora) elDataHora.textContent = `${formatarDataBR(dataISO)} · ${horario}`;
+      if (elPet) {
+        elPet.textContent = nomePet ? `${nomePet}${especie ? ` (${especie})` : ''}` : especie || 'Não informado';
+      }
+      if (elDuracao) elDuracao.textContent = `Duração média: ${servicoObj.duracao}`;
+      if (elValor) elValor.textContent = formatarMoeda(valor);
+      if (elPrevia) elPrevia.textContent = gerarMensagemBanho();
+    }
+
+    function enviarAgendamentoWhatsApp() {
+      const nomePet = (document.getElementById('agendamento-nome-pet')?.value || '').trim();
+      const aviso = document.getElementById('aviso-banho');
+
+      if (!nomePet) {
+        if (aviso) {
+          aviso.textContent = 'Preencha o nome do pet para enviarmos sua reserva personalizada.';
+          aviso.classList.remove('hidden');
+        }
+        document.getElementById('agendamento-nome-pet')?.focus();
+        return;
+      }
+
+      if (aviso) aviso.classList.add('hidden');
+      const mensagem = gerarMensagemBanho();
+      const url = `https://wa.me/${WHATSAPP_LOJA}?text=${encodeURIComponent(mensagem)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    // Menu mobile e Toast
+    function alternarMenuMobile() {
+      const menu = document.getElementById('menu-mobile');
+      const btn = document.getElementById('btn-menu-mobile');
+      if (!menu) return;
+      const oculto = menu.classList.contains('hidden');
+      menu.classList.toggle('hidden', !oculto);
+      if (btn) btn.setAttribute('aria-expanded', String(oculto));
+    }
+
+    function fecharMenuMobile() {
+      const menu = document.getElementById('menu-mobile');
+      const btn = document.getElementById('btn-menu-mobile');
+      if (menu) menu.classList.add('hidden');
+      if (btn) btn.setAttribute('aria-expanded', 'false');
+    }
+
+    let timeoutToast = null;
+    function mostrarToast(texto) {
+      const toast = document.getElementById('toast-notificacao');
+      if (!toast) return;
+      toast.textContent = texto;
+      toast.classList.remove('hidden');
+      toast.classList.add('animar-suave');
+      clearTimeout(timeoutToast);
+      timeoutToast = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 2800);
+    }
+
+    // Fechar gaveta com tecla ESC
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        fecharCarrinho();
+      }
+    });
+
+    // Inicialização ao carregar
+    document.addEventListener('DOMContentLoaded', () => {
+      try {
+        const anoEl = document.getElementById('ano-rodape');
+        if (anoEl) anoEl.textContent = new Date().getFullYear();
+
+        // Define data padrão como amanhã
+        const inputData = document.getElementById('agendamento-data');
+        if (inputData) {
+          const amanha = new Date();
+          amanha.setDate(amanha.getDate() + 1);
+          const yyyy = amanha.getFullYear();
+          const mm = String(amanha.getMonth() + 1).padStart(2, '0');
+          const dd = String(amanha.getDate()).padStart(2, '0');
+          const iso = `${yyyy}-${mm}-${dd}`;
+          inputData.min = iso;
+          inputData.value = iso;
+        }
+      } catch (e) {
+        // Fallback silencioso
+      }
+
+      filtrarCatalogo();
+      atualizarInterfaceCarrinho();
+      renderizarServicosBanho();
+      atualizarResumoBanho();
+    });
+  </script>
+</body>
+</html>
